@@ -1,0 +1,18 @@
+{
+  "name": "skybreak-black-rain",
+  "version": "1.0.0",
+  "description": "An offline, 55-second WebGL defense game for event booths.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test sortie.test.js",
+    "build": "node build.cjs",
+    "booth": "node build.cjs && node booth.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

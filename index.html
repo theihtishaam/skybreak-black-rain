@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07101a">
+  <link rel="icon" href="data:,">
+  <title>SKYBREAK • Black Rain</title>
+  <link rel="stylesheet" href="arena.css">
+</head>
+<body data-screen="home">
+<main id="arena">
+  <canvas id="stage" aria-label="A storm over an offshore rig under attack from unmanned aircraft"></canvas>
+  <canvas id="ink"></canvas>
+  <div id="shade"></div>
+  <header>
+    <div class="brand"><svg viewBox="0 0 58 42" width="40" fill="currentColor" aria-hidden="true"><path d="M0 4h13l18 23 10-13h11L31 41zM19 4h11l4 5-6 7z"/><path fill="#ffb831" d="M43 3h15l-6 7H37z"/></svg> SKYBREAK</div>
+    <nav><button id="scoreBtn">RANKINGS</button><button id="mute">SOUND ON</button><button id="full" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" width="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></nav>
+  </header>
+  <section id="home">
+    <div class="kicker"><i></i> NORTH SEA &nbsp; / &nbsp; PLATFORM 09</div>
+    <h1>BLACK<br>RAIN<em></em></h1>
+    <p id="tagline">Defend the rig. Intercept the missiles.<br>Destroy the gunship in <b>55 seconds.</b></p>
+    <div id="modes" aria-label="Game modes"><button id="arcade" aria-pressed="true">ARCADE</button><button id="story">CAMPAIGN</button><button id="duel">2P DUEL</button></div>
+    <div class="guns"><button id="vxr" aria-pressed="true">01 &nbsp; VXR RIFLE</button><button id="twins" aria-pressed="false">02 &nbsp; DUAL</button></div>
+    <button class="primary" id="start" disabled>DEPLOY <span>↵</span></button>
+    <div class="hint">AIM &amp; HOLD TO FIRE <b> / </b> AUTO RELOAD</div>
+  </section>
+  <div id="record"><i></i> STATION BEST <strong id="best">—</strong><span id="leader"></span></div>
+  <footer><button id="display">↗ &nbsp; CROWD SCREEN</button><button id="guide">FIELD MANUAL</button></footer>
+  <aside id="combat"><button id="swap" title="Switch weapons (1 / 2)">2 · DUAL</button><button id="salvo" title="Launch rocket (Q)">Q · RPG ×2</button></aside>
+  <section id="hangar" class="panel">
+    <div class="kicker" id="chapter"></div>
+    <h2 id="operation"></h2>
+    <div id="route"></div>
+    <p id="brief"></p><div class="line" id="objective"></div>
+    <div id="pilot"><strong id="rank"></strong><span id="pointsLeft"></span></div>
+    <div class="meter"><i id="xp"></i></div>
+    <div class="micro">SELECT A ROLE &nbsp; / &nbsp; SPEND POINTS ON GEAR</div>
+    <div id="roles"></div>
+    <div id="kitTip"></div>
+    <div class="actions"><button class="primary" id="launch">LAUNCH</button><button id="rigGun" class="outline">RIFLE</button><button class="outline" data-close>BACK</button></div>
+    <small id="saveState"></small>
+  </section>
+  <section id="relay" class="panel">
+    <div class="kicker">LOCAL DUEL &nbsp; / &nbsp; TWO PLAYERS</div>
+    <h2 id="playerTurn">GUNNER 01</h2>
+    <p id="relayInfo"></p>
+    <div class="actions"><button id="takeTurn" class="primary">START TURN</button><button class="outline" data-close>BACK</button></div>
+    <small>SHARED MOUSE &nbsp; / &nbsp; IDENTICAL WAVES &nbsp; / &nbsp; HIGHEST SCORE WINS</small>
+  </section>
+  <button id="leave" aria-label="Exit round" title="End run without scoring (Esc)">×</button>
+  <section id="result" class="panel">
+    <div class="kicker" id="verdict"></div>
+    <h2 id="rating"></h2>
+    <div class="points" id="score"></div>
+    <div class="line" id="place"></div>
+    <div id="stats"></div>
+    <p id="advice"></p>
+    <div class="actions"><button id="again" class="primary">REDEPLOY</button><button id="endHome" class="outline">HOME</button></div>
+    <small id="reset"></small>
+  </section>
+  <section id="board" class="panel">
+    <div class="kicker">NORTH SEA &nbsp; / &nbsp; TODAY</div><h2>TOP GUNNERS</h2>
+    <div id="rows"></div><small id="storeInfo"></small><button class="outline" data-close>BACK</button>
+  </section>
+  <section id="help" class="panel">
+    <div class="kicker">FIELD MANUAL &nbsp; / &nbsp; 01</div><h2>HOLD THE RIG</h2>
+    <p><b>01 &nbsp; Defend</b><br>Hold left click or drag to fire. Switch to dual guns for faster fire or the rifle for zoom. Lead fast targets slightly. Destroy drones before their rings run out. Each drone or missile that gets through costs one of five hull plates.</p>
+    <p><b>02 &nbsp; Intercept</b><br>Shoot missiles early for safety. Wait for the gold window for double damage for 3.5 seconds. Two gold saves restore a plate. Press Q or tap RPG for a slower rocket with splash damage.</p>
+    <p><b>03 &nbsp; Bring it down</b><br>At 23 seconds, shoot both marked gunship engines. Then hit the red eye until the ship falls. Finish fast with more hull intact for bonus points.</p>
+    <p class="shortcuts">1 Rifle · 2 Dual · Q Rocket · R Reload · Right click for rifle scope · M Sound · F Fullscreen</p>
+    <button class="outline" data-close>BACK</button>
+  </section>
+  <section id="audience" class="panel">
+    <div class="kicker" id="audTag">LIVE STATION</div><h2 id="audTitle">BLACK RAIN</h2><div id="audScore" class="points"></div>
+    <div id="audFeed"></div><div id="pace"></div><div id="audBoard"></div>
+  </section>
+  <aside id="reviewBox" hidden>
+    <div class="screenHead"><span id="reviewTag"></span><b id="reviewDelta"></b></div>
+    <canvas id="review" width="800" height="450" aria-label="Station replay of the closest missile save"></canvas>
+    <div id="reviewRail"><i></i></div>
+    <div id="reviewLabel"></div>
+  </aside>
+  <div id="notice" role="status">Loading platform…</div>
+</main>
+<script src="vendor/three.min.js"></script>
+<script src="sortie.js"></script>
+<script src="career.js"></script>
+<script src="airframes.js"></script>
+<script src="rifle.js"></script>
+<script src="world.js"></script>
+<script src="audio.js"></script>
+<script src="instruments.js"></script>
+<script src="broadcast.js"></script>
+<script src="station.js"></script>
+</body></html>

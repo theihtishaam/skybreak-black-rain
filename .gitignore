@@ -1,0 +1,9 @@
+.qa/
+out/
+.idea/*
+!.idea/.gitignore
+!.idea/modules.xml
+!.idea/Skybreak-BlackRain.iml
+node_modules/
+*.log
+.env*
